@@ -1,0 +1,234 @@
+/*  CONFIGURACIÓN GLOBAL Y ANIMACIONES  */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    animation: fadeIn 0.8s ease-out;
+    /* Transición suave en todas las páginas */
+    font-family: 'Roboto', sans-serif;
+}
+
+/* TIPOGRAFÍAS Y TÍTULOS (ESTILO ADAMINA) */
+
+
+.titulo-cookies,
+.titulo-gigante,
+.card-glass h3,
+.btn-cookies,
+.rectangulo-info p {
+    font-family: 'Adamina', serif;
+}
+
+.titulo-cookies {
+    font-size: 64px;
+    color: #4b2e2a;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.titulo-gigante {
+    font-size: 4rem;
+    margin-bottom: 30px;
+}
+
+/* NAVEGACIÓN (NAVBAR FLOTANTE) */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 20px;
+}
+
+.nav-link:hover {
+    transition: all 0.3s ease;
+    background-color: #556b2f;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 8px;
+    margin-left: 15px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/*  COMPONENTES REUTILIZABLES */
+
+/* Rectángulo de información (Usado en Hero y Planes) */
+.rectangulo-info {
+    border-radius: 25px;
+    padding: 50px;
+    max-width: 900px;
+    margin-top: 200px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos de texto dentro del rectángulo */
+.rectangulo-info p {
+    color: white;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.pregunta,
+.frase-principal,
+.detalle {
+    font-size: 20px;
+}
+
+.detalle {
+    margin-bottom: 30px !important;
+}
+
+/* Botón Cookies */
+.btn-cookies {
+    margin-top: 90px;
+    margin-bottom: 50px;
+    background-color: #4e2210;
+    color: white !important;
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-cookies:hover {
+    background-color: #6d4137;
+    transform: translateY(-3px);
+}
+
+
+
+/* --- Hero-- */
+.body-index {
+    background-image: linear-gradient(rgba(43, 24, 15, 0.6), rgba(43, 24, 15, 0.6)), url('../img/fondo-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.banner-blanco {
+    background-color: rgba(255, 255, 255, 0.356);
+    width: 100%;
+    padding: 20px 0;
+    margin-top: 15vh;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Nuestros Planes */
+.body-planes {
+    background-image:
+        linear-gradient(rgba(43, 24, 15, 0.6), rgba(43, 24, 15, 0.6)),
+        linear-gradient(rgba(43, 24, 15, 0.6), rgba(43, 24, 15, 0.6)),
+        url("../img/cookie-vert.jpeg"),
+        url("../img/cafecito.jpeg");
+    background-position: left center, right center;
+    background-size: 50% 100%, 50% 100%, 50% 100%, 50% 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+.body-planes .rectangulo-info {
+    background-color: rgba(255, 217, 167, 0.301);
+    color: rgb(253, 236, 236);
+    margin: 40px;
+}
+
+/* Dónde Encontrarnos */
+.body-donde {
+    background-image:
+        linear-gradient(rgba(134, 73, 33, 0.144), rgba(138, 61, 25, 0.3)),
+        url("../img/ubi-ima.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.card-glass {
+    background-color: rgba(76, 80, 19, 0.623) !important;
+    backdrop-filter: blur(15px);
+    border-radius: 50px !important;
+}
+
+.frase-horarios p {
+    margin-bottom: 10px;
+}
+
+
+/* --- CONFIGURACIÓN PARA CELULARES --- */
+@media (max-width: 768px) {
+
+    /* 1. La tarjeta de los planes (Suscripción) */
+     .rectangulo-info {
+        width: 85% !important;        /* Misma anchura que la otra */
+        max-width: 350px !important;  
+        margin: 15px auto !important;
+        padding: 10px 10px !important; /* Menos aire arriba/abajo para que sea menos larga */
+        border-radius: 25px !important;
+        height: auto !important;
+    }
+
+    /* Reduce un poquito el tamaño de los textos internos para que no la estiren */
+    .rectangulo-info h2 {
+        font-size: 1.4rem !important;
+        margin-bottom: 5px !important;
+    }
+
+    .rectangulo-info ul li {
+        font-size: 0.75rem !important; /* Letra un pelín más chica para ahorrar espacio vertical */
+        margin-bottom: 2px !important;
+    }
+
+    /* 2. La tarjeta de ubicación (¿Dónde encontrarnos?) */
+    .card-glass {
+        width: 85% !important;        /* Más ancha */
+        max-width: 350px !important;  
+        margin: 5px auto !important;  
+        padding: 5px 10px !important; /* Menos larga (el 5px es la clave) */
+        height: auto !important;
+    }
+
+    /* 3. Ajuste de textos para que no rompan las cajas */
+    .frase-principal,
+    .body-donde h1 {
+        font-size: 1.2rem !important;
+        text-align: center !important;
+    }
+
+    .body-donde h3,
+    .body-donde p,
+    .rectangulo-info ul li {
+        font-size: 0.8rem !important;
+        text-align: center !important;
+    }
+
+    /* 4. Arreglo de fondos para móviles */
+    .body-index,
+    .body-planes,
+    .body-donde {
+        background-attachment: scroll !important;
+        background-size: cover !important;
+    }
+
+}/* <-- ESTA LLAVE CIERRA TODO EL MODO CELULAR */
